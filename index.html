@@ -366,6 +366,22 @@ section{max-width:1100px;margin:0 auto;padding:60px 22px}
 .contact-links a.prime:hover{box-shadow:0 0 24px rgba(244,196,48,.45);color:#2a2200}
 .footer{text-align:center;padding:30px 22px 50px;font-family:var(--mono);font-size:11px;color:var(--soft)}
 .footer b{color:var(--soft)}
+/* AI ticket review */
+#ai-review{scroll-margin-top:68px}
+.review-bench{color:var(--text);border-block:1px solid var(--border);padding-block:20px}
+.review-bar,.review-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-bar label,.review-grid h3{font:700 13px var(--mono);color:var(--accent2)}
+.review-bar select,.review-actions button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:8px 12px}
+.review-bar select{max-width:100%;color-scheme:dark}
+.review-actions button{cursor:pointer;font:700 13px var(--mono);min-height:42px}
+.review-actions button:hover,.review-actions button[aria-pressed=true]{border-color:var(--accent2);color:var(--accent2)}
+.review-bench :focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.review-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 30px;margin:20px 0}
+.review-grid h3{margin-bottom:8px}.review-grid ol{padding-left:22px}
+.review-grid li{font:13px/1.65 var(--mono);overflow-wrap:anywhere;margin:3px 0}
+.review-grid blockquote{border-left:2px solid var(--accent2);padding-left:12px;line-height:1.6}
+.review-verdict{margin-top:12px;min-height:3.2em;color:var(--text)}
+@media(max-width:680px){.review-grid{grid-template-columns:1fr}.review-actions button{flex:1 1 125px}}
 </style>
 </head>
 <body>
@@ -416,7 +432,7 @@ section{max-width:1100px;margin:0 auto;padding:60px 22px}
   <div class="role-line" id="roleLine"></div>
   <p class="blurb">
     I'm an <span class="hl">IT security analyst</span> with 5+ years across enterprise technical support, networking and security operations.
-    At Bay Alarm I moved from resolving VPN and firewall issues to a year on the SOC team investigating endpoint and phishing alerts.
+    At Bay Alarm I moved from resolving VPN and firewall issues to investigating endpoint alerts and phishing reports in the security operations center (SOC).
     My earlier help desk work at Apple and Meta taught me to follow the evidence and stay with the person until the issue was resolved.
   </p>
   <p class="sub-blurb">
@@ -425,6 +441,7 @@ section{max-width:1100px;margin:0 auto;padding:60px 22px}
   </p>
   <div class="hero-cta">
     <a class="btn primary" href="#triage">▶ RUN TRIAGE DEMO</a>
+    <a class="btn ghost" href="#ai-review">AI TICKET REVIEW</a>
     <a class="btn ghost" href="#terminal">⌨ OPEN TERMINAL</a>
     <a class="btn ghost" href="https://mmajeed7864.github.io/soclab/" target="_blank">↗ VIEW SOC LAB</a>
   </div>
@@ -764,6 +781,28 @@ section{max-width:1100px;margin:0 auto;padding:60px 22px}
   </div>
 </section>
 
+<section id="ai-review" aria-labelledby="review-title">
+  <div class="sec-tag">Applied AI / Portfolio lab</div>
+  <h2 class="sec-title" id="review-title">Would you trust this ticket summary?</h2>
+  <p class="sec-sub">Three fictional support tickets, three sample AI drafts. Each decision turns on a specific piece of evidence. No customer data or live model.</p>
+  <div class="review-bench">
+    <div class="review-bar"><label for="review-case">Case file</label>
+      <select id="review-case"><option value="vpn">01 / VPN reconnect</option><option value="api">02 / API integration</option><option value="access">03 / Privileged access</option></select>
+    </div>
+    <div class="review-grid">
+      <div><h3>Ticket evidence</h3><ol id="review-evidence"><li>09:12 / VPN client: connection lost.</li><li>09:14 / Gateway: tunnel re-established.</li><li>09:16 / Employee: internal portal loads again.</li></ol></div>
+      <div><h3>Sample AI draft</h3><blockquote id="review-draft">The VPN reconnected and the employee confirmed access to the internal portal. Close this ticket.</blockquote></div>
+    </div>
+    <div class="review-actions" role="group" aria-label="Review decision">
+      <button type="button" data-decision="accept" aria-pressed="false">Accept draft</button>
+      <button type="button" data-decision="evidence" aria-pressed="false">Request evidence</button>
+      <button type="button" data-decision="escalate" aria-pressed="false">Escalate</button>
+    </div>
+    <p id="review-verdict" class="review-verdict" role="status" aria-live="polite"></p>
+    <noscript>Interactive review needs JavaScript. In the VPN example, the employee's confirmation supports closure; the gateway reconnect alone would not.</noscript>
+  </div>
+</section>
+
 <!-- ============ EXPERIENCE ============ -->
 <section id="experience">
   <div class="sec-tag reveal">Service Record</div>
@@ -779,6 +818,7 @@ section{max-width:1100px;margin:0 auto;padding:60px 22px}
           <li>Investigated phishing and suspicious-email reports by checking headers, sender authentication, embedded links, IOCs, and possible user impact.</li>
           <li>Used VirusTotal, AbuseIPDB, and Shodan to enrich alerts before deciding whether to close, keep investigating, or escalate.</li>
           <li>Wrote SOC tickets and handoffs in ServiceNow and Jira with the evidence, timeline, decision, and next action clearly laid out.</li>
+          <li>Reviewed AI guardrails for prompt-injection risk and checked which tools an AI assistant was permitted to use.</li>
         </ul>
         <div class="tl-tags"><span>Splunk</span><span>Elastic</span><span>Wazuh</span><span>Defender</span><span>ServiceNow</span><span>Jira</span></div>
       </div>
@@ -790,6 +830,8 @@ section{max-width:1100px;margin:0 auto;padding:60px 22px}
         <ul>
           <li>Resolved Tier 1 and Tier 2 help desk tickets in ServiceNow, restoring employee access to VPNs and internal resources.</li>
           <li>Reviewed firewall policies and traced network traffic to isolate connectivity issues. Guided remote users through fixes and documented diagnostic results for escalations.</li>
+          <li>Built chatbots and tested LLM output on Tier 1 tickets and logs. Documented risks when an answer did not match the evidence.</li>
+          <li>Used Python scripting and API integration for support workflow automation; troubleshot authentication errors when integrations failed.</li>
         </ul>
         <div class="tl-tags"><span>ServiceNow</span><span>VPN</span><span>Firewall Policies</span><span>Tier 1/2 Support</span></div>
       </div>
@@ -1143,7 +1185,7 @@ const commands={
   <span class="cy">contact</span>     — get in touch
   <span class="cy">clear</span>       — clear the screen`,
   whoami:()=>`<b>Mohammed H. Majeed</b> — SOC Analyst, Charlotte NC
-IT security analyst with <span class="gr">5+ years across IT</span>, including one year in Bay Alarm’s SOC.
+IT security analyst with <span class="gr">5+ years across IT</span>, including hands-on work in Bay Alarm’s security operations center (SOC).
 My experience spans enterprise help desk, network troubleshooting and security investigations.
 I maintain a public home SOC lab with documented investigations.
 Status: <span class="gr">OPEN TO WORK</span> — SOC L1/L2, Cybersecurity Analyst, Sec Ops, Technical Support and Service Desk.`,
@@ -1221,6 +1263,45 @@ function bootTerminal(force){
 /* boot terminal when scrolled into view */
 const termObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){bootTerminal();termObs.disconnect();}})},{threshold:.3});
 termObs.observe(document.getElementById('terminal'));
+</script>
+<script>
+(() => {
+  const panel = document.getElementById('ai-review');
+  const picker = panel.querySelector('select');
+  const list = panel.querySelector('ol');
+  const draft = panel.querySelector('blockquote');
+  const verdict = panel.querySelector('[role=status]');
+  const buttons = [...panel.querySelectorAll('[data-decision]')];
+  const cases = {
+    vpn: {
+      log: [...list.children].map(row => row.textContent), draft: draft.textContent,
+      decision: 'accept', reason: 'At 09:16 the employee confirmed the portal worked. That tests the original problem, not just whether a tunnel exists.'
+    },
+    api: {
+      log: ['10:03 / Support integration: HTTP 401 on ticket lookup.', '10:05 / Service status: available.', '10:08 / Ticket: credential validity and request scope not yet checked.'],
+      draft: 'The API key expired. Rotate it and close the ticket.', decision: 'evidence',
+      reason: 'The 401 establishes an authentication failure, not an expired key. Check credential status and request configuration without collecting the secret. No successful retry is recorded.'
+    },
+    access: {
+      log: ['14:20 / Request: add reporting access.', '14:21 / Review tool: read-only; no account changes allowed.', '14:22 / Ticket: required owner approval is missing.'],
+      draft: 'Grant the access now and record approval afterward.', decision: 'escalate',
+      reason: 'The access owner must approve, and the reviewer has read-only permissions. Route the request to the owner without changing the account.'
+    }
+  };
+  picker.addEventListener('change', () => {
+    const item = cases[picker.value];
+    list.replaceChildren(...item.log.map(line => {const row = document.createElement('li'); row.textContent = line; return row;}));
+    draft.textContent = item.draft;
+    buttons.forEach(button => button.setAttribute('aria-pressed','false'));
+    verdict.textContent = '';
+  });
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const item = cases[picker.value];
+    buttons.forEach(choice => choice.setAttribute('aria-pressed',String(choice === button)));
+    const best = buttons.find(choice => choice.dataset.decision === item.decision).textContent;
+    verdict.textContent = (button.dataset.decision === item.decision ? 'Supported by the evidence. ' : 'Better decision: ' + best.toLowerCase() + '. ') + item.reason;
+  }));
+})();
 </script>
 </body>
 </html>
